@@ -3,6 +3,7 @@
 from typing import ClassVar, List
 
 from src.base_entity import BaseEntity
+from src.exceptions import ZeroQuantityError
 from src.product import Product
 
 
@@ -19,13 +20,36 @@ class Category(BaseEntity):
         Category.product_count += len(self.__products)
 
     def add_product(self, product: Product) -> None:
-        """Добавляет объект Product или его наследника, обновляет счётчик позиций."""
-        if not isinstance(product, Product):
-            raise TypeError(
-                "В категорию можно добавить только Product или его наследника"
+        """Добавляет Product или его наследника и обновляет счётчик позиций.
+
+        Товар с нулевым остатком не добавляется: выводится сообщение
+        ZeroQuantityError. Для постороннего объекта поднимается TypeError.
+        Сообщение о завершении обработки выводится при любом исходе.
+        """
+        try:
+            if not isinstance(product, Product):
+                raise TypeError(
+                    "В категорию можно добавить только Product или его наследника"
+                )
+            if product.quantity == 0:
+                raise ZeroQuantityError()
+        except ZeroQuantityError as error:
+            print(error)
+        else:
+            self.__products.append(product)
+            Category.product_count += 1
+            print("Товар добавлен")
+        finally:
+            print("Обработка добавления товара завершена")
+
+    def middle_price(self) -> float:
+        """Средняя цена товаров категории без учёта остатков, для пустой — 0."""
+        try:
+            return sum(product.price for product in self.__products) / len(
+                self.__products
             )
-        self.__products.append(product)
-        Category.product_count += 1
+        except ZeroDivisionError:
+            return 0
 
     @property
     def products(self) -> str:
