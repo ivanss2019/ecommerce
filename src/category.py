@@ -2,18 +2,18 @@
 
 from typing import ClassVar, List
 
+from src.base_entity import BaseEntity
 from src.product import Product
 
 
-class Category:
+class Category(BaseEntity):
     """Добавляет товары через метод, предоставляет строку для просмотра."""
 
     category_count: ClassVar[int] = 0
     product_count: ClassVar[int] = 0
 
     def __init__(self, name: str, description: str, products: List[Product]) -> None:
-        self.name = name
-        self.description = description
+        super().__init__(name, description)
         self.__products = list(products)
         Category.category_count += 1
         Category.product_count += len(self.__products)
@@ -39,8 +39,12 @@ class Category:
 
     def __str__(self) -> str:
         """Строка вида «Название, количество продуктов: 200 шт.» (сумма остатков)."""
-        total = sum(product.quantity for product in self.__products)
-        return f"{self.name}, количество продуктов: {total} шт."
+        return f"{self.name}, количество продуктов: {self.total_quantity} шт."
+
+    @property
+    def total_quantity(self) -> int:
+        """Сумма остатков всех товаров категории."""
+        return sum(product.quantity for product in self.__products)
 
 
 class CategoryIterator:

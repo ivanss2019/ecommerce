@@ -1,5 +1,7 @@
 """Трава газонная — наследник Product со сведениями о производителе."""
 
+from typing import Any, Tuple
+
 from src.product import Product
 
 
@@ -16,7 +18,14 @@ class LawnGrass(Product):
         germination_period: str,
         color: str,
     ) -> None:
-        super().__init__(name, description, price, quantity)
         self.country = country
         self.germination_period = germination_period
         self.color = color
+        super().__init__(name, description, price, quantity)
+
+    def _init_params(self) -> Tuple[Any, ...]:
+        return super()._init_params() + (
+            self.country,
+            self.germination_period,
+            self.color,
+        )

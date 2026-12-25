@@ -105,14 +105,14 @@ def test_homework_main(capsys):
     path = Path(__file__).resolve().parents[1] / "main.py"
     runpy.run_path(str(path), run_name="__main__")
     lines = capsys.readouterr().out.splitlines()
-    assert lines[0] == "Samsung Galaxy S23 Ultra"
-    assert "2580000.0" in lines
-    assert "16750.0" in lines
-    assert "Возникла ошибка TypeError при попытке сложения" in lines
-    assert lines[-2] == "5"
-    assert lines[-1] == "Возникла ошибка TypeError при добавлении не продукта"
+    assert lines[0] == (
+        "Product('Samsung Galaxy S23 Ultra', "
+        "'256GB, Серый цвет, 200MP камера', 180000.0, 5)"
+    )
+    assert "True" in lines
+    assert lines[-2:] == ["2", "4"]
     assert Category.category_count == 2
-    assert Category.product_count == 5
+    assert Category.product_count == 4
 
 
 def test_category_private_list_and_copy(product):
