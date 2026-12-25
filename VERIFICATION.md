@@ -40,4 +40,4 @@
 - Задание 3: тесты в `tests/test_abstract.py`; прежние тесты проходят, `test_homework_main` обновлён под новый `main.py`.
 - Дополнительное задание: `Order` и общий с `Category` абстрактный класс `BaseEntity`.
 - 87 тестов пройдены; покрытие 99% (не покрыта одна строка в `src/mixins.py`). Отчёты: htmlcov/index.html и coverage.xml.
-- Black, isort, Flake8 и mypy: проверки пройдены.
+- Black, isort, Flake8: проверки пройдены. mypy пройден с --python-version 3.12 (в этом окружении проверка под 3.9 не запускается из-за версий установленных библиотек).
