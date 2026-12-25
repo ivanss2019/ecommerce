@@ -41,3 +41,11 @@
 - Дополнительное задание: `Order` и общий с `Category` абстрактный класс `BaseEntity`.
 - 87 тестов пройдены; покрытие 99% (не покрыта одна строка в `src/mixins.py`). Отчёты: htmlcov/index.html и coverage.xml.
 - Black, isort, Flake8: проверки пройдены. mypy пройден с --python-version 3.12 (в этом окружении проверка под 3.9 не запускается из-за версий установленных библиотек).
+
+# Проверка задания 17.1
+
+- Задание 1: `Product` с нулевым количеством вызывает `ValueError` с сообщением из задания.
+- Задание 2: `Category.middle_price` делит сумму `price` на число товаров; для пустой категории возвращает 0 (`ZeroDivisionError`).
+- Задание 3: тесты в `tests/test_exceptions.py`; старый тест сложения с нулевым остатком изменён под новое требование.
+- Дополнительное задание: `ZeroQuantityError` для `Category.add_product` и `Order` с `try/except/else/finally`.
+- 97 тестов пройдены; покрытие 99%. Black, isort, Flake8: проверки пройдены; mypy — с --python-version 3.12.
