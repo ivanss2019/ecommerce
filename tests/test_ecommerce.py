@@ -105,14 +105,11 @@ def test_homework_main(capsys):
     path = Path(__file__).resolve().parents[1] / "main.py"
     runpy.run_path(str(path), run_name="__main__")
     lines = capsys.readouterr().out.splitlines()
-    assert lines[0] == (
-        "Product('Samsung Galaxy S23 Ultra', "
-        "'256GB, Серый цвет, 200MP камера', 180000.0, 5)"
-    )
-    assert "True" in lines
-    assert lines[-2:] == ["2", "4"]
+    assert lines[0].startswith("Возникла ошибка ValueError")
+    assert float(lines[-2]) == pytest.approx(421000 / 3)
+    assert lines[-1] == "0"
     assert Category.category_count == 2
-    assert Category.product_count == 4
+    assert Category.product_count == 3
 
 
 def test_category_private_list_and_copy(product):
