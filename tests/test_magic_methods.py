@@ -46,8 +46,10 @@ def test_product_add_is_commutative(products: List[Product]) -> None:
     assert products[0] + products[1] == products[1] + products[0]
 
 
-def test_product_add_with_zero_quantity() -> None:
-    assert Product("a", "", 100, 0) + Product("b", "", 200, 2) == 400
+def test_product_add_with_sold_out_product() -> None:
+    sold_out = Product("a", "", 100, 1)
+    sold_out.quantity = 0
+    assert sold_out + Product("b", "", 200, 2) == 400
 
 
 def test_product_add_does_not_change_operands(products: List[Product]) -> None:
