@@ -1,11 +1,14 @@
 """Товар интернет-магазина с защищённой ценой."""
 
-from typing import Any, Dict, List, Optional, Type, TypeVar
+from typing import Any, Dict, List, Optional, Tuple, Type, TypeVar
+
+from src.base_product import BaseProduct
+from src.mixins import InitPrintMixin
 
 ProductType = TypeVar("ProductType", bound="Product")
 
 
-class Product:
+class Product(InitPrintMixin, BaseProduct):
     """Хранит свойства товара и контролирует изменение цены."""
 
     def __init__(
@@ -15,6 +18,10 @@ class Product:
         self.description = description
         self.__price = price
         self.quantity = quantity
+        super().__init__()
+
+    def _init_params(self) -> Tuple[Any, ...]:
+        return (self.name, self.description, self.price, self.quantity)
 
     @property
     def price(self) -> float:
